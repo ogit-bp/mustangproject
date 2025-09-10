@@ -3,13 +3,13 @@
     <parent>
         <groupId>org.mustangproject</groupId>
         <artifactId>core</artifactId>
-        <version>2.19.1-SNAPSHOT</version>
+        <version>2.19.0</version>
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.mustangproject</groupId>
     <artifactId>library</artifactId>
-    <version>2.19.1-SNAPSHOT</version>
+    <version>2.19.0</version>
     <packaging>jar</packaging>
     <name>Library to write, read and validate e-invoices (Factur-X, ZUGFeRD, Order-X, XRechnung/CII)</name>
     <description>FOSS Java library to read, write and validate european electronic invoices and orders in the UN/CEFACT
@@ -295,6 +295,49 @@
                             </excludes>
                         </filter>
                     </filters>
+
+                    <artifactSet>
+                        <excludes>
+                            <!-- keep logging APIs external -->
+                            <exclude>org.slf4j:*</exclude>
+                            <!-- keep test libs external -->
+                            <exclude>junit:*</exclude>
+                            <exclude>org.junit.jupiter:*</exclude>
+                        </excludes>
+                    </artifactSet>
+
+                    <!-- *** RELOCATION RULES *** -->
+                    <relocations>
+                        <!-- relocate all dependencies that might be used elsewhere in the same JVM -->
+                        <relocation>
+                            <pattern>com.fasterxml.jackson</pattern>
+                            <shadedPattern>org.mustangproject.shaded.com.fasterxml.jackson</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.apache.xmlgraphics</pattern>
+                            <shadedPattern>org.mustangproject.shaded.org.apache.xmlgraphics</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>jakarta.xml.bind</pattern>
+                            <shadedPattern>org.mustangproject.shaded.jakarta.xml.bind</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.glassfish.jaxb</pattern>
+                            <shadedPattern>org.mustangproject.shaded.org.glassfish.jaxb</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.apache.pdfbox</pattern>
+                            <shadedPattern>org.mustangproject.shaded.org.apache.pdfbox</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.dom4</pattern>
+                            <shadedPattern>org.mustangproject.shaded.org.dom4</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.xmlunit</pattern>
+                            <shadedPattern>org.mustangproject.shaded.org.xmlunit</shadedPattern>
+                        </relocation>
+                    </relocations>
                 </configuration>
                 <executions>
                     <execution>
