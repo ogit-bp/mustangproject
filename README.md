@@ -7,7 +7,7 @@ Source code repository for the [Mustang project](http://www.mustangproject.org/)
 Build
 -----
 
-These are the recommended dependencies for the project: 
+These are the recommended dependencies for the project:
 
  - OpenJDK 21.0.2 2024-01-16
  - Apache Maven 3.9.6
